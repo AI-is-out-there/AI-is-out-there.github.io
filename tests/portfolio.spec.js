@@ -107,14 +107,19 @@ test('interactive library lists every published lab with its source', async ({ p
   await page.locator('.site-nav a[href="#library"]').click();
   await expect(page.locator('#library-title')).toBeInViewport();
   const items = page.locator('.library-item');
-  await expect(items).toHaveCount(9);
+  await expect(items).toHaveCount(15);
   const graphLab = page.locator('[aria-labelledby="lib-gnn"]');
   await expect(graphLab.locator('a[href="https://d2718281828nis.github.io/ML-MachineLearning-Graphs/"]')).toBeVisible();
   await expect(graphLab.locator('a[href="https://github.com/D2718281828nis/ML-MachineLearning-Graphs"]')).toBeVisible();
   for (const item of await items.all()) {
-    await expect(item.locator('a[href^="https://d2718281828nis.github.io/"]').first()).toBeVisible();
-    await expect(item.locator('a[href^="https://github.com/D2718281828nis/"]')).toHaveCount(1);
+    await expect(item.locator('a[href^="https://d2718281828nis.github.io/"], a[href^="https://ai-is-out-there.github.io/"]').first()).toBeVisible();
+    await expect(item.locator('a[href^="https://github.com/D2718281828nis/"], a[href^="https://github.com/AI-is-out-there/"]')).toHaveCount(1);
   }
+  const headings = await items.locator('h3').allTextContents();
+  await page.getByRole('checkbox', { name: 'Use Russian' }).check();
+  const translated = await items.locator('h3').allTextContents();
+  // Only the guide keeps its English name; a missing translation key would leave others unchanged.
+  expect(translated.filter((heading, index) => heading === headings[index])).toEqual(['Graph-EVT: From Extreme to Source']);
 });
 
 test('content and all expertise areas remain readable without JavaScript', async ({ browser }) => {

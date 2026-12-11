@@ -66,7 +66,7 @@
           <h2 data-i18n-html="profile.heading">Researcher by method.<br>Teacher by instinct.</h2>
         </div>
         <dl class="quick-stats">
-          <div><dt>8</dt><dd data-i18n="stats.labs">interactive labs</dd></div>
+          <div><dt>14</dt><dd data-i18n="stats.labs">interactive labs</dd></div>
           <div><dt>3</dt><dd data-i18n="stats.perspectives">perspectives</dd></div>
           <div><dt>EN / RU</dt><dd data-i18n="stats.resources">learning resources</dd></div>
         </dl>
@@ -148,7 +148,7 @@
             <h3 id="project-evt">Graph-EVT-agent</h3>
             <p class="project-description" data-i18n="projects.evtDescription">When did an extreme event begin, and which channel responded first? A Python pipeline separates detection, graph construction and source ranking.</p>
             <dl class="project-details">
-              <div><dt data-i18n="projects.method">Method</dt><dd data-i18n="projects.evtMethod">POT/GPD tail modelling, AR / DFA / Kuramoto-wavelet graphs, transparent ranking and optional trained GNN/GAT models.</dd></div>
+              <div><dt data-i18n="projects.method">Method</dt><dd data-i18n="projects.evtMethod">POT/GPD tail modelling, optional DFA onset refinement for single series, AR / DFA / Kuramoto-wavelet graphs, transparent ranking and optional trained GNN/GAT models.</dd></div>
               <div><dt data-i18n="projects.explore">Explore</dt><dd data-i18n="projects.evtExplore">The educational companion includes 1-D and multichannel notebooks. Its browser lab lets you change a 12-oscillator Kuramoto system and watch an event propagate.</dd></div>
             </dl>
             <p class="project-note" data-i18n="projects.evtNote">The teaching demo uses synthetic data. Dependence and source rankings do not establish causality or clinical validity.</p>
@@ -181,12 +181,12 @@
           <div class="project-body">
             <p class="project-kicker" data-i18n="projects.attentionKicker">03 / Interactive lab · EN / RU</p>
             <h3 id="project-transformer" data-i18n="projects.attentionTitle">Embeddings &amp; Attention</h3>
-            <p class="project-description" data-i18n="projects.attentionDescription">Follow a sentence into GPT-2: from byte-pair tokenization and token IDs to embeddings, positions and the first self-attention layer.</p>
+            <p class="project-description" data-i18n="projects.attentionDescription">Follow a sentence through GPT-2: from byte-pair tokenization and embeddings to self-attention, the feed-forward network, twelve stacked blocks and the next token.</p>
             <dl class="project-details">
-              <div><dt data-i18n="projects.try">Try it</dt><dd data-i18n="projects.attentionTry">Inspect BPE merges, train a tiny embedding model and trace Q/K/V, masking and attention weights.</dd></div>
-              <div><dt data-i18n="projects.hood">Under the hood</dt><dd data-i18n="projects.attentionHood">The explainer uses GPT-2's tokenizer and selected real model weights. Its verification script compares the computations with Transformers.</dd></div>
+              <div><dt data-i18n="projects.try">Try it</dt><dd data-i18n="projects.attentionTry">Inspect BPE merges, train a tiny embedding model, trace Q/K/V and attention weights, then change the sampling temperature.</dd></div>
+              <div><dt data-i18n="projects.hood">Under the hood</dt><dd data-i18n="projects.attentionHood">The explainer uses GPT-2's tokenizer and real model weights. Its verification script compares the computations with Transformers.</dd></div>
             </dl>
-            <p class="project-note" data-i18n="projects.attentionNote">Attention views download model weights on first use; tokenization can run without those downloads.</p>
+            <p class="project-note" data-i18n="projects.attentionNote">The first block downloads about 30 MB of weights; running the whole model downloads about 470 MB more, only on request.</p>
             <div class="project-links">
               <a href="https://d2718281828nis.github.io/ML-Transformers/" target="_blank" rel="noopener" data-i18n-html="projects.attentionLab">Open attention lab <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/D2718281828nis/ML-Transformers/tree/main/explainer" target="_blank" rel="noopener" data-i18n-html="projects.codeMethods">Code &amp; methods <span aria-hidden="true">↗</span></a>
@@ -239,16 +239,26 @@
         <p class="section-index" data-i18n="library.index">04 / Interactive library</p>
         <h2 id="library-title" data-i18n-html="library.title">Learn by changing<br><em>the parameters.</em></h2>
       </div>
-      <p class="library-intro reveal" data-i18n="library.intro">Every lab runs in the browser and is published with GitHub Pages from its source repository. Open a lab, move a slider and compare the result with the notebooks behind it.</p>
+      <p class="library-intro reveal" data-i18n="library.intro">Every lab runs in the browser, is published with GitHub Pages and links to its source repository. Open a lab, move a slider and compare the result with the code behind it.</p>
       <ol class="library-list reveal">
         <li class="library-item" aria-labelledby="lib-evt-guide">
           <p class="library-topic" data-i18n="library.evtGuideTopic">Extreme events · Guide</p>
           <h3 id="lib-evt-guide">Graph-EVT: From Extreme to Source</h3>
-          <p data-i18n="library.evtGuideText">A bilingual guide to additive Hurst signals, 1-D and n-D cases, POT/GPD detection, source localization, the Graph-EVT agent pipeline, GNN vs GAT and agent orchestration.</p>
+          <p data-i18n="library.evtGuideText">Start with what makes a value extreme rather than merely anomalous, then follow POT/GPD detection, DFA onset search, source localization, the Graph-EVT agent pipeline and GNN vs GAT on 1-D and n-D signals.</p>
           <div class="library-links">
             <a href="https://d2718281828nis.github.io/EVT-educational-demo/index" target="_blank" rel="noopener" data-i18n-html="library.openGuide">Open guide · EN <span aria-hidden="true">↗</span></a>
             <a href="https://d2718281828nis.github.io/EVT-educational-demo/index?lang=ru" target="_blank" rel="noopener" hreflang="ru">RU <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/D2718281828nis/EVT-educational-demo" target="_blank" rel="noopener" data-i18n-html="library.source">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="library-item" aria-labelledby="lib-hub">
+          <p class="library-topic" data-i18n="library.hubTopic">Extreme events · Research</p>
+          <h3 id="lib-hub" data-i18n="library.hubTitle">When and Where: Research Labs</h3>
+          <p data-i18n="library.hubText">Follow one synthetic event from a single sensor to the answer “when and where”: nine methods with live formulas, the processing pipeline step by step, object–event graphs and a multi-agent decision layer.</p>
+          <div class="library-links">
+            <a href="https://d2718281828nis.github.io/Educational-Live-Demo/" target="_blank" rel="noopener" data-i18n-html="library.openLab">Open lab · EN <span aria-hidden="true">↗</span></a>
+            <a href="https://d2718281828nis.github.io/Educational-Live-Demo/ru/" target="_blank" rel="noopener" hreflang="ru">RU <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/D2718281828nis/Educational-Live-Demo" target="_blank" rel="noopener" data-i18n-html="library.source">Source <span aria-hidden="true">↗</span></a>
           </div>
         </li>
         <li class="library-item" aria-labelledby="lib-evt">
@@ -258,6 +268,36 @@
           <div class="library-links">
             <a href="https://d2718281828nis.github.io/EVT-educational-demo/kuramoto/" target="_blank" rel="noopener" data-i18n-html="library.openLab">Open lab · EN <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/D2718281828nis/EVT-educational-demo" target="_blank" rel="noopener" data-i18n-html="library.source">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="library-item" aria-labelledby="lib-seeg">
+          <p class="library-topic" data-i18n="library.seegTopic">Biomedical AI · sEEG + MRI</p>
+          <h3 id="lib-seeg" data-i18n="library.seegTitle">sEEG + MRI Multimodal Lab</h3>
+          <p data-i18n="library.seegText">Explore precomputed results for one epilepsy case: hemisphere asymmetry, MRI clusters, channel recruitment and synchronized wavelets. Then train a small graph network in the page. Research demo, not for diagnosis.</p>
+          <div class="library-links">
+            <a href="https://d2718281828nis.github.io/BioMedAI-sEEG-core-of-epilepsy/?lang=en" target="_blank" rel="noopener" data-i18n-html="library.openLab">Open lab · EN <span aria-hidden="true">↗</span></a>
+            <a href="https://d2718281828nis.github.io/BioMedAI-sEEG-core-of-epilepsy/?lang=ru" target="_blank" rel="noopener" hreflang="ru">RU <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/D2718281828nis/BioMedAI-sEEG-core-of-epilepsy" target="_blank" rel="noopener" data-i18n-html="library.source">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="library-item" aria-labelledby="lib-heart">
+          <p class="library-topic" data-i18n="library.heartTopic">Biomedical AI · Survival</p>
+          <h3 id="lib-heart" data-i18n="library.heartTitle">Survival Time Explorer</h3>
+          <p data-i18n="library.heartText">Find a patient on a t-SNE map of an acute coronary syndrome cohort, change clinical parameters and compare eight survival models with SHAP explanations. Retrospective research demo, not a clinical tool.</p>
+          <div class="library-links">
+            <a href="https://ai-is-out-there.github.io/heart-forecast-site/?lang=en" target="_blank" rel="noopener" data-i18n-html="library.openLab">Open lab · EN <span aria-hidden="true">↗</span></a>
+            <a href="https://ai-is-out-there.github.io/heart-forecast-site/?lang=ru" target="_blank" rel="noopener" hreflang="ru">RU <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/AI-is-out-there/heart-forecast-site" target="_blank" rel="noopener" data-i18n-html="library.source">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="library-item" aria-labelledby="lib-wavelet">
+          <p class="library-topic" data-i18n="library.waveletTopic">Signal processing · Wavelets</p>
+          <h3 id="lib-wavelet" data-i18n="library.waveletTitle">Wavelet Lab</h3>
+          <p data-i18n="library.waveletText">Compare Fourier, continuous and discrete wavelet transforms on one signal, convert scale to frequency, decompose an image step by step and see what fuzzy wavelets change, with EEG and ECG examples.</p>
+          <div class="library-links">
+            <a href="https://d2718281828nis.github.io/Math-Wavelets_fundamentals/?lang=en" target="_blank" rel="noopener" data-i18n-html="library.openLab">Open lab · EN <span aria-hidden="true">↗</span></a>
+            <a href="https://d2718281828nis.github.io/Math-Wavelets_fundamentals/?lang=ru" target="_blank" rel="noopener" hreflang="ru">RU <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/D2718281828nis/Math-Wavelets_fundamentals" target="_blank" rel="noopener" data-i18n-html="library.source">Source <span aria-hidden="true">↗</span></a>
           </div>
         </li>
         <li class="library-item" aria-labelledby="lib-reservoir">
@@ -270,10 +310,19 @@
             <a href="https://github.com/D2718281828nis/ML-Reservoir_Computing" target="_blank" rel="noopener" data-i18n-html="library.source">Source <span aria-hidden="true">↗</span></a>
           </div>
         </li>
+        <li class="library-item" aria-labelledby="lib-ode">
+          <p class="library-topic" data-i18n="library.odeTopic">Dynamics · Neural ODE</p>
+          <h3 id="lib-ode" data-i18n="library.odeTitle">Neural ODE, Step by Step</h3>
+          <p data-i18n="library.odeText">Watch a network learn a velocity field, compare Euler and RK4 solvers, train an MLP against a Neural ODE and see how EEG rhythms become coupled Kuramoto oscillators on a graph.</p>
+          <div class="library-links">
+            <a href="https://d2718281828nis.github.io/neuro-GAT-Kuramoto-NeuroODE/" target="_blank" rel="noopener" data-i18n-html="library.openBilingualLab">Open lab · EN / RU <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/D2718281828nis/neuro-GAT-Kuramoto-NeuroODE" target="_blank" rel="noopener" data-i18n-html="library.source">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
         <li class="library-item" aria-labelledby="lib-attention">
           <p class="library-topic" data-i18n="library.attentionTopic">Language models</p>
-          <h3 id="lib-attention" data-i18n="library.attentionTitle">From Text to Attention</h3>
-          <p data-i18n="library.attentionText">Type a sentence and follow it through GPT-2: tokenization, embeddings, positional encoding and self-attention computed from the real weights.</p>
+          <h3 id="lib-attention" data-i18n="library.attentionTitle">From Text to the Next Token</h3>
+          <p data-i18n="library.attentionText">Type a sentence and follow it through all of GPT-2: tokenization, embeddings, self-attention, the feed-forward network, twelve stacked blocks and next-token sampling, computed from the real weights.</p>
           <div class="library-links">
             <a href="https://d2718281828nis.github.io/ML-Transformers/" target="_blank" rel="noopener" data-i18n-html="library.openLab">Open lab · EN <span aria-hidden="true">↗</span></a>
             <a href="https://d2718281828nis.github.io/ML-Transformers/ru/" target="_blank" rel="noopener" hreflang="ru">RU <span aria-hidden="true">↗</span></a>
@@ -290,10 +339,20 @@
             <a href="https://github.com/D2718281828nis/ML-Transformers/tree/main/explainer/autoencoders" target="_blank" rel="noopener" data-i18n-html="library.source">Source <span aria-hidden="true">↗</span></a>
           </div>
         </li>
+        <li class="library-item" aria-labelledby="lib-fuzzy">
+          <p class="library-topic" data-i18n="library.fuzzyTopic">Fuzzy logic · Neural networks</p>
+          <h3 id="lib-fuzzy" data-i18n="library.fuzzyTitle">How Fuzzy Neural Networks Work</h3>
+          <p data-i18n="library.fuzzyText">Shape membership functions, combine them with t-norms, trace ANFIS layer by layer, then train a fuzzy network against an MLP and read the IF–THEN rules it learned.</p>
+          <div class="library-links">
+            <a href="https://d2718281828nis.github.io/Fuzzy-fundamentals/?lang=en" target="_blank" rel="noopener" data-i18n-html="library.openLab">Open lab · EN <span aria-hidden="true">↗</span></a>
+            <a href="https://d2718281828nis.github.io/Fuzzy-fundamentals/?lang=ru" target="_blank" rel="noopener" hreflang="ru">RU <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/D2718281828nis/Fuzzy-fundamentals" target="_blank" rel="noopener" data-i18n-html="library.source">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
         <li class="library-item" aria-labelledby="lib-overlay">
           <p class="library-topic" data-i18n="library.overlayTopic">Machine learning · Graphs</p>
           <h3 id="lib-overlay" data-i18n="library.overlayTitle">Overlay Clustering Lab</h3>
-          <p data-i18n="library.overlayText">Can red and green points that share one distribution be separated without labels? Compare clustering, density, t-SNE and graph methods against the all-red baseline, design your own dataset and see when connected components win.</p>
+          <p data-i18n="library.overlayText">Can red and green points that share one distribution be separated without labels? Compare clustering, density, t-SNE, structural fuzzy and graph methods, including a hyperbolic GCN, against the all-red baseline, then design your own dataset.</p>
           <div class="library-links">
             <a href="https://d2718281828nis.github.io/ML-overlay-problem/?lang=en" target="_blank" rel="noopener" data-i18n-html="library.openLab">Open lab · EN <span aria-hidden="true">↗</span></a>
             <a href="https://d2718281828nis.github.io/ML-overlay-problem/?lang=ru" target="_blank" rel="noopener" hreflang="ru">RU <span aria-hidden="true">↗</span></a>
@@ -322,9 +381,10 @@
         <li class="library-item" aria-labelledby="lib-agents-course">
           <p class="library-topic" data-i18n="library.courseTopic">LLM agents · Course</p>
           <h3 id="lib-agents-course" data-i18n="library.courseTitle">LLM AI Agents: 13 Lessons</h3>
-          <p data-i18n="library.courseText">A guided overview of the companion notebook course, from basic inference to MCP tools, RAG, DSPy and multi-agent systems.</p>
+          <p data-i18n="library.courseText">A guided overview of the companion notebook course, from basic inference to MCP tools, RAG, DSPy and multi-agent systems, with a visual comparison of a standard transformer and a looped LLM.</p>
           <div class="library-links">
             <a href="https://d2718281828nis.github.io/LLM_AI_agents/" target="_blank" rel="noopener" data-i18n-html="library.openCourse">Open course page · EN <span aria-hidden="true">↗</span></a>
+            <a href="https://d2718281828nis.github.io/LLM_AI_agents/ru/" target="_blank" rel="noopener" hreflang="ru">RU <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/D2718281828nis/LLM_AI_agents" target="_blank" rel="noopener" data-i18n-html="library.notebooks">Notebooks <span aria-hidden="true">↗</span></a>
           </div>
         </li>
