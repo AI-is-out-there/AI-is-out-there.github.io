@@ -108,6 +108,8 @@ test('interactive library lists every published lab with its source', async ({ p
   await expect(page.locator('#library-title')).toBeInViewport();
   const items = page.locator('.library-item');
   await expect(items).toHaveCount(15);
+  // The profile card must state the same number of labs as the library lists.
+  await expect(page.locator('.quick-stats dt').first()).toHaveText(String(await items.count()));
   const graphLab = page.locator('[aria-labelledby="lib-gnn"]');
   await expect(graphLab.locator('a[href="https://d2718281828nis.github.io/ML-MachineLearning-Graphs/"]')).toBeVisible();
   await expect(graphLab.locator('a[href="https://github.com/D2718281828nis/ML-MachineLearning-Graphs"]')).toBeVisible();

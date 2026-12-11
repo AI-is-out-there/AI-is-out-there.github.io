@@ -39,7 +39,7 @@ GitHub Pages can continue serving the repository root from the configured publis
 
 Project copy and links live in `index.html`; the full content is available to search engines without executing JavaScript. Each card describes the task, methods and something a visitor can explore. The control course, Stepik course and Bauman AI video library remain in the teaching-resources section. The contact section has no new contact actions or CV download.
 
-The profile highlights describe the fourteen linked interactive labs (Graph-EVT guide, when-and-where research labs, EVT propagation, sEEG + MRI, survival explorer, wavelets, reservoirs, Neural ODE, GPT-2, autoencoders, fuzzy networks, overlay clustering, graph neural networks and LLM agents; the LLM course page is not counted), three expertise areas, and English/Russian learning resources. These replace unverified, changing publication/repository/playlist totals. Recount the linked labs if the selection changes.
+The profile highlights describe the fifteen linked interactive labs (Graph-EVT guide, when-and-where research labs, EVT propagation, sEEG + MRI, survival explorer, wavelets, reservoirs, Neural ODE, GPT-2, autoencoders, fuzzy networks, overlay clustering, graph neural networks, LLM agents and the LLM course), three expertise areas, and English/Russian learning resources. These replace unverified, changing publication/repository/playlist totals. Recount the linked labs if the selection changes.
 
 Publication titles and years are inherited from the previous site and still need confirmation against the public ORCID record. Refresh the selected entries with:
 
