@@ -17,6 +17,17 @@ SELECTION = [
     (['two', 'stage', 'outlier'], 'Outlier detection combined with deep learning for seizure analysis.'),
     (['extreme', 'value', 'theory'], 'Extreme-value methods for explainable seizure detection.'),
 ]
+# Works added by the owner and checked on the journal page. They are kept on every
+# refresh and do not need an ORCID entry. `i18n` is the translation key prefix.
+PINNED = [{
+    'title': 'Situational algorithm for predicting postoperative hospitalization duration '
+             'for cardiac surgery patients using neural networks',
+    'year': '2026',
+    'journal': 'Medical Doctor and Information Technologies',
+    'doi': '10.25881/18110193_2026_3_164',
+    'focus': 'Event sequences and neural language models for predicting hospital and intensive care stays.',
+    'i18n': 'research.cardiac',
+}]
 START = '      <!-- publications:start -->'
 END = '      <!-- publications:end -->'
 
@@ -60,10 +71,11 @@ def render(works):
     lines = [START, '      <div class="publication-list reveal">']
     for work in works:
         esc = lambda key: html.escape(work[key], quote=True)
+        tr = lambda part: f' data-i18n="{esc("i18n")}{part}"' if 'i18n' in work else ''
         lines.append(f'        <a href="https://doi.org/{esc("doi")}" target="_blank" rel="noopener">'
                      f'<time datetime="{esc("year")}">{esc("year")}</time>'
-                     f'<div><h3>{esc("title")}</h3><p class="publication-focus">{esc("focus")}</p></div>'
-                     f'<p>{esc("journal")}</p><span aria-hidden="true">↗</span></a>')
+                     f'<div><h3{tr("Title")}>{esc("title")}</h3><p class="publication-focus"{tr("Focus")}>{esc("focus")}</p></div>'
+                     f'<p{tr("Journal")}>{esc("journal")}</p><span aria-hidden="true">↗</span></a>')
     return '\n'.join(lines + ['      </div>', END])
 
 
@@ -84,7 +96,7 @@ def main():
     if current.count(START) != 1 or current.count(END) != 1:
         raise ValueError('Publication block markers are missing or duplicated')
     start, end = current.index(START), current.index(END) + len(END)
-    page.write_text(current[:start] + render(works) + current[end:])
+    page.write_text(current[:start] + render(PINNED + works) + current[end:])
     print('Updated three selected publications from ORCID with verified DOI identifiers.')
 
 

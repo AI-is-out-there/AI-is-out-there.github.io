@@ -51,6 +51,8 @@ The command retrieves public ORCID metadata over verified HTTPS, requires one un
 
 The publication entries still link to the ORCID record; the metadata refresh was blocked during initial setup and has not yet been rerun. Verify the selected works before replacing those links with individual DOIs.
 
+The 2026 cardiac surgery paper (*Medical Doctor and Information Technologies*, no. 3, pp. 164–180) was added on 2026-12-12. Its English and Russian titles and DOI come from the [journal page](https://www.vit-j.ru/jour/article/view/415). It is listed in `PINNED` in the refresh script, so a refresh keeps it whether or not ORCID includes it.
+
 The profile photograph is the previous Kaggle portrait, restored with the owner's confirmation and stored locally at `assets/portrait.png`. It does not require an external request when the page loads. Original source: `https://storage.googleapis.com/kaggle-avatars/images/6828784-kg.png?t=2024-10-09-17-14-20`.
 
 ## Interactive library

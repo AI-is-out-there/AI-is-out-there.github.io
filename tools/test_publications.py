@@ -1,6 +1,6 @@
 """Check citation selection against ambiguous and unsafe metadata."""
 import unittest
-from refresh_publications import SELECTION, render, select_works
+from refresh_publications import PINNED, ROOT, SELECTION, render, select_works
 
 
 def fixture():
@@ -20,6 +20,11 @@ class PublicationTests(unittest.TestCase):
         self.assertIn('https://doi.org/10.1234/study-0', output)
         self.assertIn('&lt;study&gt;', output)
         self.assertIn('A &amp; B', output)
+
+    def test_pinned_work_matches_the_page(self):
+        page = (ROOT / 'index.html').read_text(encoding='utf-8')
+        for line in render(PINNED).split('\n')[2:-2]:
+            self.assertIn(line, page)
 
     def test_missing_or_ambiguous_identifiers_fail(self):
         data = fixture()
